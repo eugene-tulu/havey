@@ -63,3 +63,21 @@ Legend: ✅ use · 🟡 use selectively / later · ⛔ drop for launch
 7. **QA & deploy**: build/lint, Lighthouse, accessibility pass, Vercel preview, then domain.
 
 *(For any future AI: re-read `docs/BUILD_CHANGELOG.md` first, then update it after each step — append, don't rewrite.)*
+
+---
+
+## Build verdict — 2026-12-30 (implemented)
+
+| Ask | Verdict | What actually shipped |
+|---|---|---|
+| Next.js | **Use** | Next 16.5 App Router, TypeScript, 7 static routes + one API route; builds clean. |
+| Tailwind | **Use** | v4 with brand tokens only; a small set of component classes in `globals.css`. |
+| shadcn/ui | **Use selectively** | Available in `src/components/ui/` for future accessible primitives; this build uses native `<details>`, `<select>` and bespoke `.btn` classes for zero extra JS and full token control. Any shadcn primitive added later must be re-skinned to Havey tokens — no stock shadcn look. |
+| Framer → Motion | **Use, sparingly** | `Reveal` (in-view entrance), `Magnetic` (hero CTA), `HeroHalo` (hero art). Three client islands; everything else is CSS. |
+| GSAP | **Drop** | Not installed. Nothing in the approved design needs pinned-scroll cinema; adding a second animation system would cost bundle size and consistency. |
+| Design knowledge base | **Use as checklist** | Used for the LIFT pass and decisions (leverage point, read path, deliberate breaks, 60/30/10, thumbnail test) rather than for ceremony. Notes are in the changelog. |
+| Page transitions | **Use** | React 19.3 `<ViewTransition>` + Next 16 `transitionTypes` on links (directional slide + fade, ≤420ms), header anchored via `viewTransitionName`. No library. |
+| Mouse / cursor interactions | **Use, tightly gated** | Magnetic hero CTA + a small ember halo over the hero art only. No global cursor override. `(hover:hover) and (pointer:fine)` + `prefers-reduced-motion` gated. |
+| Detailed changelog / handoff | **Use** | `docs/BUILD_CHANGELOG.md` is the single narrative record + resume guide; update it every change. |
+
+**Dropped for launch:** GSAP/ScrollTrigger, Lenis smooth scroll, sitewide custom cursor, 3D/WebGL, preloaders, dark-mode toggle, carousels, stock photos for the 4 missing sectors.

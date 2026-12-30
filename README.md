@@ -19,8 +19,12 @@ npm run typecheck
 ## Status
 
 - ✅ Repo scaffold, design tokens, fonts, metadata, favicon, images (`public/images`), documentation.
-- ⏳ Home + inner pages in Next.js, motion layer, cursor interactions, page transitions, forms & calculator, SEO, deployment.
-- The current `src/app/page.tsx` is a **foundation-preview placeholder** — it will be replaced by the real homepage.
+- ✅ `/` is a 1:1 recreation of the client handoff `reference.html` using plain CSS, plain `<img>`, the handoff images and the reference's 1024-design zoom.
+- ✅ Multi-page on the same reference system (`src/app/(landing)/` + `src/components/landing/`): `/about`, `/services`, `/industries`, `/approach`, `/programmes`, `/consultation`. Shared zoomed layout with reference header/footer, route-aware nav, mobile menu, page transitions (React `<ViewTransition>`), magnetic CTA buttons and a hero cursor halo. Plain CSS only — no Tailwind on any route.
+- ✅ Forms + cost calculator post to `/api/lead`; sitemap/robots updated; all routes static except the API and sitemap.
+- ✅ Scroll-driven sections: notepad cards (`/services`), stacking cards (`/industries`) and folding rows (`/approach`) — all reduced-motion safe, with a shared `useSectionProgress` hook that stays accurate under the site's CSS zoom.
+- ⏳ Lead delivery provider (`LEAD_WEBHOOK_URL`), real contact details + social links, Vercel deploy, OG image, analytics.
+- Full build log, decisions and resume guide: `docs/BUILD_CHANGELOG.md`.
 
 ## Assets
 
