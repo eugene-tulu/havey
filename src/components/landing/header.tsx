@@ -61,7 +61,9 @@ export function Header() {
       </button>
 
       <div className="header-cta">
-        <MagneticLink href="/consultation">Partner With Us →</MagneticLink>
+        <MagneticLink href="/consultation">
+          Book a Corporate Consultation →
+        </MagneticLink>
       </div>
 
       <div id="mobile-nav" className="mobile-nav" data-open={open} inert={!open}>
@@ -84,7 +86,7 @@ export function Header() {
           transitionTypes={["nav-forward"]}
           onClick={() => setOpen(false)}
         >
-          Partner With Us →
+          Book a Corporate Consultation →
         </Link>
       </div>
     </header>

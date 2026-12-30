@@ -32,7 +32,9 @@ export function Hero() {
           <br />
           Improving Workforce Performance.
         </div>
-        <MagneticLink href="/approach">Explore Our Approach →</MagneticLink>
+        <MagneticLink href="/consultation">
+          Book a Corporate Consultation →
+        </MagneticLink>
       </div>
       <HeroHalo />
     </section>
