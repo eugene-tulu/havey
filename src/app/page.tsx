@@ -1,69 +1,87 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main id="main" className="relative overflow-hidden">
+      <header className="relative z-20">
+        <div className="wrap flex h-20 items-center justify-between">
+          <Link
+            href="/"
+            className="flex items-center gap-3"
+            aria-label="Havey Rehab Excellence Centre — home"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span className="grid size-[42px] place-items-center rounded-[13px] bg-pine font-heading text-2xl leading-none text-paper">
+              H
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-heading text-[1.62rem] font-semibold tracking-[-0.02em]">
+                Havey
+              </span>
+              <span className="mt-1 text-[0.6rem] font-extrabold uppercase tracking-[0.15em] text-ink-muted">
+                Rehab Excellence Centre
+              </span>
+            </span>
+          </Link>
+          <span className="rounded-full border border-line px-4 py-2 text-[0.62rem] font-extrabold uppercase tracking-[0.16em] text-ink-muted">
+            Foundation preview
+          </span>
         </div>
-      </main>
-    </div>
+      </header>
+
+      <section className="relative border-t border-line pt-10 md:pt-14">
+        <div className="wrap relative z-10 grid gap-10 pb-16 md:min-h-[68vh] md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7 md:pb-10">
+            <h1 className="font-heading text-[clamp(3.2rem,7.4vw,7rem)] leading-[0.9] tracking-[-0.035em] text-ink">
+              Healthy
+              <br />
+              people.
+              <br />
+              <em className="italic">Better work.</em>
+            </h1>
+            <p className="mt-6 max-w-[34ch] text-lg leading-relaxed font-medium text-ink">
+              Corporate Ergonomics &amp; Occupational Musculoskeletal Health
+              Solutions.
+            </p>
+            <div className="mt-5 flex items-start gap-3.5">
+              <span
+                className="mt-1 block h-11 w-1 rounded-[1px] bg-ember"
+                aria-hidden
+              />
+              <p className="text-sm leading-relaxed font-bold text-ink">
+                Preventing Workplace Pain.
+                <br />
+                Improving Workforce Performance.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] md:block"
+          aria-hidden
+        >
+          <div className="absolute top-[10%] right-[8%] aspect-square w-[70%] rounded-full bg-sage-soft" />
+          <Image
+            src="/images/lady-hero.webp"
+            alt=""
+            width={864}
+            height={717}
+            priority
+            className="absolute right-0 bottom-0 h-full w-auto max-w-none object-contain"
+          />
+        </div>
+      </section>
+
+      <footer className="relative z-10 border-t border-line">
+        <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-ink-muted">
+          <span>
+            © 2026 Havey Rehab Excellence Centre · Workplace Health is Business
+            Health.
+          </span>
+          <span>Official build · Next.js · Motion · Tailwind CSS</span>
+        </div>
+      </footer>
+    </main>
   );
 }

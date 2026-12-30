@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Havey Rehab Excellence Centre — Official Website
 
-## Getting Started
+Marketing site for **Havey Rehab Excellence Centre** — workplace ergonomics, occupational musculoskeletal health and return-to-work support for Kenyan and East African employers.
 
-First, run the development server:
+- **Stack:** Next.js 16.5 (App Router, Turbopack) · React 19.3 · TypeScript · Tailwind CSS v4 · shadcn/ui (base-nova) · Motion 15 · `next/font` (Fraunces + Manrope)
+- **Design direction:** the approved v2 mockup (`../mockup/v2/`) aligned to the client reference HTML (see `docs/BUILD_CHANGELOG.md`).
+- **Docs for builders:** [`docs/`](docs) — read `BUILD_CHANGELOG.md` first, then `DESIGN_SYSTEM.md`, `ARCHITECTURE.md`, `STACK_DECISIONS.md`, `CONTENT_MAP.md`, `ICP.md`, `APPLE_DESIGN_NOTES.md`.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # must pass before committing
+npm run lint
+npm run typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Status
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- ✅ Repo scaffold, design tokens, fonts, metadata, favicon, images (`public/images`), documentation.
+- ⏳ Home + inner pages in Next.js, motion layer, cursor interactions, page transitions, forms & calculator, SEO, deployment.
+- The current `src/app/page.tsx` is a **foundation-preview placeholder** — it will be replaced by the real homepage.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Assets
 
-## Learn More
+`public/images/` contains the client's processed assets: hero cutout (`lady.webp`, `lady-hero.webp`), secondary cutout (`stretcharms.webp`), `city.webp`, four sector photos cropped from `office.webp`, and the 11 icon crops from `symbols.webp`. See `docs/BUILD_CHANGELOG.md`.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Planned: Vercel (zero config). Set `NEXT_PUBLIC_SITE_URL` once the domain exists. See `.env.example`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Working principles
 
-## Deploy on Vercel
+- Colours: warm paper / pine green / ember accent only. No blue.
+- Type: Fraunces (display) + Manrope (UI).
+- Motion: CSS-first, purposeful, restrained; follow Emil Kowalski's Apple-design gates (see `docs/APPLE_DESIGN_NOTES.md`).
+- Accessibility: AA/AAA contrast, focus-visible, reduced-motion, keyboard operability.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Read `AGENTS.md` before contributing.**
