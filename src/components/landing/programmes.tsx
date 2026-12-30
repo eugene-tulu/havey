@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Programmes({
   headingLevel = "h2",
 }: {
@@ -37,7 +39,14 @@ export function Programmes({
             <li>MSK prevalence survey</li>
             <li>Financial impact assessment</li>
           </ul>
-          <button aria-label="Choose 01 / Essential">→</button>
+          <Link
+            className="card-cta"
+            href="/consultation?plan=essential"
+            aria-label="Choose 01 / Essential"
+            transitionTypes={["nav-forward"]}
+          >
+            →
+          </Link>
         </div>
 
         <div className="card dark">
@@ -56,7 +65,14 @@ export function Programmes({
             <li>Workplace modification advice</li>
             <li>Annual organisational reports and audits</li>
           </ul>
-          <button aria-label="Choose 02 / Premium">→</button>
+          <Link
+            className="card-cta"
+            href="/consultation?plan=premium"
+            aria-label="Choose 02 / Premium"
+            transitionTypes={["nav-forward"]}
+          >
+            →
+          </Link>
         </div>
 
         <div className="card">
@@ -74,7 +90,14 @@ export function Programmes({
             <li>Department recommendations and reviews</li>
             <li>Annual health strategy</li>
           </ul>
-          <button aria-label="Choose 03 / Enterprise">→</button>
+          <Link
+            className="card-cta"
+            href="/consultation?plan=enterprise"
+            aria-label="Choose 03 / Enterprise"
+            transitionTypes={["nav-forward"]}
+          >
+            →
+          </Link>
         </div>
       </div>
     </section>

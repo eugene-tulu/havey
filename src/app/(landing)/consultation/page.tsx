@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PageTransition } from "@/components/motion/page-transition";
 import { ConsultationForm } from "@/components/landing/consultation-form";
 import { CostCalculator } from "@/components/landing/cost-calculator";
@@ -12,7 +13,28 @@ export const metadata: Metadata = {
     "Book a 30-minute corporate consultation with Havey Rehab Excellence Centre. We reply within one working day with a clear view of the risks, the quick wins and the programme that fits your team.",
 };
 
-export default function ConsultationPage() {
+const planNames: Record<string, string> = {
+  essential: "Essential",
+  premium: "Premium",
+  enterprise: "Enterprise",
+};
+
+type ConsultationPageProps = {
+  searchParams: Promise<{ plan?: string | string[] }>;
+};
+
+async function PlannedConsultationForm({
+  searchParams,
+}: Pick<ConsultationPageProps, "searchParams">) {
+  const params = await searchParams;
+  const planKey =
+    typeof params.plan === "string" ? params.plan.toLowerCase() : "";
+  return <ConsultationForm initialPlan={planNames[planKey]} />;
+}
+
+export default function ConsultationPage({
+  searchParams,
+}: ConsultationPageProps) {
   return (
     <PageTransition>
       <PageHead
@@ -29,7 +51,9 @@ export default function ConsultationPage() {
 
       <section className="sec">
         <div className="consult-grid">
-          <ConsultationForm />
+          <Suspense fallback={<ConsultationForm />}>
+            <PlannedConsultationForm searchParams={searchParams} />
+          </Suspense>
 
           <aside className="consult-aside">
             <CostCalculator />

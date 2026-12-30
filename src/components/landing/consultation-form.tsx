@@ -29,7 +29,7 @@ const FIELD_NAMES: FieldName[] = [
   "message",
 ];
 
-export function ConsultationForm() {
+export function ConsultationForm({ initialPlan }: { initialPlan?: string }) {
   const baseId = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
@@ -73,7 +73,7 @@ export function ConsultationForm() {
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "consultation", ...values }),
+        body: JSON.stringify({ type: "consultation", plan: initialPlan, ...values }),
       });
 
       if (!response.ok) throw new Error("Request failed");
@@ -120,6 +120,11 @@ export function ConsultationForm() {
         A 30-minute conversation about your workforce, sites and priorities. No
         cost, no obligation.
       </p>
+      {initialPlan ? (
+        <p className="form-plan">
+          Enquiry about the <strong>{initialPlan}</strong> programme.
+        </p>
+      ) : null}
 
       <div className="form-grid">
         <div className="field">

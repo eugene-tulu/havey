@@ -9,6 +9,7 @@ type LeadPayload = {
   phone?: string;
   employees?: string;
   topic?: string;
+  plan?: string;
   message?: string;
 };
 
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
     phone: payload.phone,
     employees: payload.employees,
     topic: payload.topic,
+    plan: payload.plan,
     message: payload.message,
     receivedAt: new Date().toISOString(),
   };
