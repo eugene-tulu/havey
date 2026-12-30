@@ -135,7 +135,7 @@ Key numbers (do not "round" them):
 
 `.env.example`:
 ```
-NEXT_PUBLIC_SITE_URL=https://havey.example
+NEXT_PUBLIC_SITE_URL=https://www.haveyrehab.com
 # later
 # RESEND_API_KEY=
 # CONSULTATION_TO_EMAIL=

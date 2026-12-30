@@ -443,3 +443,11 @@ npm run typecheck  # tsc --noEmit (to be added)
 - `FoldingStages` auto-opens rows on intersection; manual clicks can toggle closed again. On reduced-motion all rows render open.
 - Old unused CSS for `.service-detail`, `.industry-grid`, `.stage-grid` is still present in `landing.css` (harmless, can be removed).
 - No testimonials added — only add them when real quotes exist.
+
+---
+
+### 2026-12-30 · Live at www.haveyrehab.com
+
+- Verified live on Vercel + Cloudflare: apex `haveyrehab.com` 308-redirects to `www.haveyrehab.com`; `/`, `/about`, `/services`, `/industries`, `/approach`, `/programmes`, `/consultation`, `/robots.txt` and `/sitemap.xml` all return 200. Live HTML contains the notepad / stacking / folding components.
+- **Fix:** `sitemap.xml` and `robots.txt` were still emitting the `https://havey.example` fallback. Default URL is now `https://www.haveyrehab.com` in `src/content/site.ts` and `src/app/layout.tsx` (still overridable with `NEXT_PUBLIC_SITE_URL`). Update `.env.example` and `docs/ARCHITECTURE.md` likewise.
+- On Vercel, set `NEXT_PUBLIC_SITE_URL=https://www.haveyrehab.com` and redeploy to clear any cached static sitemap.

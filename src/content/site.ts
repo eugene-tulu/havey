@@ -11,7 +11,7 @@ export const site = {
   whatsappHref: "https://wa.me/254700000000",
   email: "hello@haveyrehab.co.ke",
   emailHref: "mailto:hello@haveyrehab.co.ke",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://havey.example",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haveyrehab.com",
   privacyNote:
     "Aligned with the Kenya Data Protection Act 2019. Individual screening results stay with the employee.",
   auditNote:
