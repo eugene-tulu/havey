@@ -13,11 +13,16 @@ function toNumber(value: string) {
   return parsed;
 }
 
+const ESSENTIAL_MONTHLY = 40000;
+
 export function CostCalculator() {
   const baseId = useId();
   const [days, setDays] = useState(calculatorDefaults.days);
   const [costPerDay, setCostPerDay] = useState(calculatorDefaults.costPerDay);
+  const [employees, setEmployees] = useState(calculatorDefaults.employees);
   const total = useMemo(() => days * costPerDay, [days, costPerDay]);
+  const perEmployeeYear = employees > 0 ? Math.round(total / employees) : 0;
+  const essentialPerEmployee = employees > 0 ? Math.round(ESSENTIAL_MONTHLY / employees) : 0;
 
   return (
     <div className="panel">
@@ -29,6 +34,20 @@ export function CostCalculator() {
       </p>
 
       <div className="calc-fields">
+        <div className="field">
+          <label className="field-label" htmlFor={`${baseId}-employees`}>
+            Employees
+          </label>
+          <input
+            id={`${baseId}-employees`}
+            type="number"
+            min={0}
+            inputMode="numeric"
+            value={employees}
+            onChange={(event) => setEmployees(toNumber(event.target.value))}
+            className="field-input"
+          />
+        </div>
         <div className="field">
           <label className="field-label" htmlFor={`${baseId}-days`}>
             Working days lost to pain in a year
@@ -61,7 +80,10 @@ export function CostCalculator() {
 
       <div className="calc-presets">
         {calculatorBands.map((band) => {
-          const selected = band.days === days && band.costPerDay === costPerDay;
+          const selected =
+            band.days === days &&
+            band.costPerDay === costPerDay &&
+            band.employees === employees;
           return (
             <button
               key={band.label}
@@ -69,6 +91,7 @@ export function CostCalculator() {
               onClick={() => {
                 setDays(band.days);
                 setCostPerDay(band.costPerDay);
+                setEmployees(band.employees);
               }}
               aria-pressed={selected}
               className={`chip-btn${selected ? " is-active" : ""}`}
@@ -84,11 +107,24 @@ export function CostCalculator() {
         <p className="calc-number">
           KSh {numberFormat.format(total)} <span>a year</span>
         </p>
+        {employees > 0 ? (
+          <p className="calc-per">
+            About KSh {numberFormat.format(perEmployeeYear)} per employee, per
+            year.
+          </p>
+        ) : null}
       </div>
 
       <p className="panel-note calc-note">
-        Your own estimates. Salary cost only, not a promised saving. For
-        context, a Havey programme starts at KSh 40,000 a month.
+        Your own estimates. Salary cost only, not a promised saving.
+        {employees > 0 ? (
+          <>
+            {" "}
+            A Havey programme starts at KSh 40,000 a month — about KSh{" "}
+            {numberFormat.format(essentialPerEmployee)} per employee, per month
+            at {numberFormat.format(employees)} staff.
+          </>
+        ) : null}
       </p>
     </div>
   );

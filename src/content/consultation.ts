@@ -36,10 +36,11 @@ export const nextSteps = [
 export const calculatorDefaults = {
   days: 120,
   costPerDay: 8000,
+  employees: 100,
 };
 
 export const calculatorBands = [
-  { label: "Small team", days: 60, costPerDay: 6000 },
-  { label: "Mid-size office", days: 120, costPerDay: 8000 },
-  { label: "Large workforce", days: 260, costPerDay: 10000 },
+  { label: "Small team", days: 60, costPerDay: 6000, employees: 30 },
+  { label: "Mid-size office", days: 120, costPerDay: 8000, employees: 100 },
+  { label: "Large workforce", days: 260, costPerDay: 10000, employees: 300 },
 ] as const;

@@ -1,4 +1,4 @@
-export function About({
+export function AboutIntro({
   headingLevel = "h2",
 }: {
   headingLevel?: "h1" | "h2";
@@ -6,24 +6,33 @@ export function About({
   const Heading = headingLevel;
 
   return (
-    <section className="sec" id="about">
-      <div className="head">
-        <div>
-          <div className="eye">About Us</div>
-          <Heading>
-            Workplace health
-            <br />
-            is business health.
-          </Heading>
-        </div>
-        <p>
-          Havey Rehab Excellence Centre is an independent workplace health and
-          ergonomics consultancy. We help organisations identify, assess and
-          address work-related physical health risks. We start in Kenya, with an
-          ambition to grow across East Africa and Africa.
-        </p>
+    <div className="head">
+      <div>
+        <div className="eye">About Us</div>
+        <Heading>
+          Workplace health
+          <br />
+          is business health.
+        </Heading>
       </div>
+      <p>
+        Havey Rehab Excellence Centre is an independent workplace health and
+        ergonomics consultancy. We help organisations identify, assess and
+        address work-related physical health risks. We start in Kenya, with an
+        ambition to grow across East Africa and Africa.
+      </p>
+    </div>
+  );
+}
 
+export function About({
+  headingLevel = "h2",
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
+  return (
+    <section className="sec" id="about">
+      <AboutIntro headingLevel={headingLevel} />
       <div className="tiles two">
         <div>
           <h3>Vision</h3>

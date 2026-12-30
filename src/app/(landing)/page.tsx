@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/page-transition";
-import { About } from "@/components/landing/about";
+import { AboutIntro } from "@/components/landing/about";
 import { Approach } from "@/components/landing/approach";
 import { Clients } from "@/components/landing/clients";
 import { Commitment } from "@/components/landing/commitment";
+import { ComplianceBand } from "@/components/landing/compliance-band";
+import { CostOfInaction } from "@/components/landing/cost-of-inaction";
+import { Evidence } from "@/components/landing/evidence";
 import { Governance } from "@/components/landing/governance";
 import { Hero } from "@/components/landing/hero";
 import { Industries } from "@/components/landing/industries";
@@ -21,7 +24,12 @@ export default function LandingPage() {
   return (
     <PageTransition>
       <Hero />
-      <About />
+      <Evidence />
+      <ComplianceBand />
+      <CostOfInaction />
+      <section className="sec" id="about">
+        <AboutIntro />
+      </section>
       <Services />
       <ServiceDetails />
       <Clients />

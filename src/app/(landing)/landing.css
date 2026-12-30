@@ -58,7 +58,8 @@ figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 10px;color:#fff;fo
 .card span{font-size:12px;font-weight:700}.card h3{font-size:24px;margin:10px 0 3px;white-space:nowrap}
 .card b{display:block;font-size:10px;padding-bottom:12px;border-bottom:1px solid #8886}
 .card p{font-size:10.5px;line-height:15px;margin-top:12px;padding-right:20px}
-.card button{position:absolute;right:14px;bottom:12px;width:22px;height:22px;border-radius:50%;border:1px solid;background:none;color:inherit}
+.card .card-cta{position:absolute;right:14px;bottom:12px;width:22px;height:22px;border-radius:50%;border:1px solid;display:grid;place-items:center;line-height:1;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+@media(hover:hover) and (pointer:fine){.card .card-cta:hover{background:var(--o);border-color:var(--o);color:#14231c;transform:translateY(-1px)}}
 .card em{position:absolute;right:4px;top:-10px;background:var(--o);color:#14231e;font:700 9px var(--font-manrope),sans-serif;padding:5px 10px;border-radius:12px}
 .commit{height:141px;background:var(--g);color:#fff;position:relative;display:flex}
 .commit>img{position:absolute;right:0;top:0;width:400px;height:100%;object-fit:cover;object-position:50% 58%;filter:grayscale(1) contrast(1.1);mask-image:linear-gradient(90deg,transparent,#000 45%)}
@@ -422,4 +423,28 @@ main{overflow-x:clip;overflow-y:visible}
 
 @media(prefers-reduced-motion:reduce){
   .fold-body,.fold-content,.fold-sign::before,.fold-sign::after{transition:none}
+}
+
+/* ---------- Home: evidence, compliance, cost calculator ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#fbfaf5;border:1px solid var(--l);border-radius:14px;padding:18px 18px 14px}
+.stat strong{display:block;font-family:var(--font-fraunces),Georgia,serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:-.02em;color:var(--g);margin-bottom:8px}
+.stat p{font-size:11px;line-height:16px;color:#55645d}
+.stat a{display:inline-block;margin-top:10px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g);border-bottom:1.5px solid var(--o);padding-bottom:2px}
+.evidence-foot{display:flex;justify-content:space-between;gap:40px;align-items:baseline;margin-top:18px}
+.evidence-foot blockquote{font-family:var(--font-fraunces),Georgia,serif;font-size:20px;line-height:1.25;color:#14231c;max-width:560px}
+.evidence-note{font-size:10px;line-height:15px;color:#55645d;max-width:300px;text-align:right}
+.evidence-proof{margin-top:14px;padding-top:12px;border-top:1px solid var(--l);font-size:10.5px;line-height:16px;font-weight:600;color:#55645d}
+.compliance-ref{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--g);background:#e9ede6;border-radius:999px;padding:3px 8px;margin-bottom:8px}
+.cost-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.cost-pitch h3{font-family:var(--font-fraunces),Georgia,serif;font-weight:400;font-size:26px;line-height:1.05;color:#f4f0ea;margin-bottom:8px}
+.cost-pitch .btn{margin-top:16px}
+.calc-per{margin-top:4px;font-size:11px;font-weight:700;color:var(--g)}
+.form-plan{margin-top:8px;font-size:10.5px;font-weight:700;color:var(--g)}
+
+@media(max-width:700px){
+  .stats{grid-template-columns:1fr}
+  .evidence-foot{display:block}
+  .evidence-note{text-align:left;margin-top:8px}
+  .cost-layout{grid-template-columns:1fr}
 }
