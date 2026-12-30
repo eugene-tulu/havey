@@ -18,9 +18,12 @@ export function HeroHalo() {
 
   function move(event: PointerEvent<HTMLDivElement>) {
     if (reduce) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    x.set(event.clientX - rect.left);
-    y.set(event.clientY - rect.top);
+    const zone = event.currentTarget;
+    const rect = zone.getBoundingClientRect();
+    const main = zone.closest("main") as HTMLElement | null;
+    const zoom = main ? parseFloat(main.style.zoom || "1") || 1 : 1;
+    x.set((event.clientX - rect.left) / zoom);
+    y.set((event.clientY - rect.top) / zoom);
   }
 
   return (
