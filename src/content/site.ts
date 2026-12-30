@@ -9,8 +9,8 @@ export const site = {
   phone: "+254 700 000 000",
   phoneHref: "tel:+254700000000",
   whatsappHref: "https://wa.me/254700000000",
-  email: "hello@haveyrehab.co.ke",
-  emailHref: "mailto:hello@haveyrehab.co.ke",
+  email: "hello@haveyrehab.com",
+  emailHref: "mailto:hello@haveyrehab.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.haveyrehab.com",
   privacyNote:
     "Aligned with the Kenya Data Protection Act 2019. Individual screening results stay with the employee.",

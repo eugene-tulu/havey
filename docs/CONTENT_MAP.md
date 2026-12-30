@@ -16,7 +16,7 @@ US English spelling used by client: **organisations, programme, centre**, "KSh".
 - **Public descriptor:** Workplace Health / Corporate Ergonomics & Occupational Musculoskeletal Health Solutions
 - **Headline line (reference + v2):** “Healthy people. Better work.” (reference) — the v2 mockup had “Healthy workplaces. Stronger workforces.” The reference HTML copy wins for the official build.
 - **Brand line:** “Workplace Health is Business Health.” / tagline “Preventing Workplace Pain. Improving Workforce Performance.” / “The moment your shoulders drop.” (v2 footer).
-- **Contact (placeholders until client supplies):** +254 700 000 000 · hello@haveyrehab.co.ke · Nairobi, Kenya.
+- **Contact (placeholders until client supplies):** +254 700 000 000 · hello@haveyrehab.com · Nairobi, Kenya.
 - **Nav:** About Us · Services · Industries · Approach · Programmes (→ services#programmes) · Insights (footer/secondary) · CTA “Partner With Us →” → `/consultation`.
 - **Legal:** © 2026 Havey Rehab Excellence Centre · Privacy · Data protection.
 

@@ -249,7 +249,7 @@ npm run typecheck  # tsc --noEmit (to be added)
 - **Cursor interactions:** magnetic CTA + hero halo only; no sitewide cursor override; pointer-fine + reduced-motion gated.
 
 **Open items (unchanged, now more visible)**
-1. Real logo files, real contact details (phone/email currently placeholders `+254 700 000 000`, `hello@haveyrehab.co.ke`), social links, clinician names/credentials, DOSHS status.
+1. Real logo files, real contact details (phone/email currently placeholders `+254 700 000 000`, `hello@haveyrehab.com`), social links, clinician names/credentials, DOSHS status.
 2. Email/lead delivery provider (`LEAD_WEBHOOK_URL`) + checklist PDF; article bodies.
 3. Remaining 4 sector photos.
 4. Decide if Insights should expose individual article routes later.
@@ -392,7 +392,7 @@ npm run typecheck  # tsc --noEmit (to be added)
 1. Mobile header: reference had logo + CTA, nav hidden; multi-page adds a "Menu" toggle and hides the header CTA below 700px (the CTA is inside the menu). Desktop home remains identical.
 2. The old Tailwind inner pages are gone; the only routes now are the 7 above. There is no `/insights` page (not in the reference nav).
 3. Page transitions rely on React 19.3 `<ViewTransition>` / CSS view transitions (Chromium 125+, recent Safari/Firefox); older browsers just navigate.
-4. Forms still only log to the server unless `LEAD_WEBHOOK_URL` is set; contact details remain placeholders (`+254 700 000 000`, `hello@haveyrehab.co.ke`).
+4. Forms still only log to the server unless `LEAD_WEBHOOK_URL` is set; contact details remain placeholders (`+254 700 000 000`, `hello@haveyrehab.com`).
 5. The dark Premium card body text keeps the reference's muted `#55645d`; low contrast but exact to reference — fix only if allowed to diverge.
 6. `/programmes` reuses the home `Programmes` section markup (its heading is rendered as h1 on that page); the home page still renders its h2. `Programmes` and `ProjectWork` both have ids (`programmes`) — fine as they only appear once per page.
 
