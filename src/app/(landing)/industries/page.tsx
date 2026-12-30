@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/page-transition";
 import { CtaBand } from "@/components/landing/cta-band";
 import { PageHead } from "@/components/landing/page-head";
-import { industries } from "@/content/industries";
+import { StackingIndustries } from "@/components/landing/stacking-industries";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -25,38 +25,7 @@ export default function IndustriesPage() {
         lede="We shape each programme around what your people physically do — then build the assessment, screening and training that fit."
       />
 
-      <section className="sec">
-        <div className="industry-grid">
-          {industries.map((industry) => (
-            <article
-              key={industry.id}
-              id={industry.id}
-              className="industry-card"
-            >
-              {industry.image ? (
-                <div className="media">
-                  <img src={industry.image} alt={industry.imageAlt ?? ""} />
-                </div>
-              ) : (
-                <div className="media media-text">
-                  <span className="num">{industry.index}</span>
-                </div>
-              )}
-              <div className="body">
-                <div className="meta">
-                  <span>{industry.index}</span>
-                  <span className="cat">{industry.category}</span>
-                </div>
-                <h2>{industry.name}</h2>
-                <p>{industry.description}</p>
-                <p className="focus">
-                  <strong>Programme focus:</strong> {industry.focus}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <StackingIndustries />
 
       <CtaBand
         eyebrow="Don’t see your sector?"

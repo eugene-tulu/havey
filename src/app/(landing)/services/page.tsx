@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/page-transition";
 import { CtaBand } from "@/components/landing/cta-band";
+import { NotepadServices } from "@/components/landing/notepad-services";
 import { PageHead } from "@/components/landing/page-head";
 import { faqs } from "@/content/faq";
-import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -26,40 +26,7 @@ export default function ServicesPage() {
         lede="Take one service or combine them into a programme. Every engagement is shaped around your people, your sites and your priorities."
       />
 
-      <section className="sec">
-        <div className="service-list">
-          {services.map((service, index) => (
-            <article
-              key={service.id}
-              id={service.id}
-              className="service-detail"
-            >
-              <div>
-                <div className="tag">
-                  {String(index + 1).padStart(2, "0")} · {service.tag}
-                </div>
-                <img src={service.icon} alt="" />
-                <h2>{service.heading}</h2>
-              </div>
-              <div>
-                <p className="lead">{service.summary}</p>
-                <ul>
-                  {service.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-                <div className="chips">
-                  {service.chips.map((chip) => (
-                    <span key={chip} className="chip">
-                      {chip}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <NotepadServices />
 
       <section className="sec">
         <div className="head">

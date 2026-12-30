@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/page-transition";
 import { CtaBand } from "@/components/landing/cta-band";
+import { FoldingStages } from "@/components/landing/folding-stages";
 import { PageHead } from "@/components/landing/page-head";
-import { approachStages } from "@/content/approach";
 
 export const metadata: Metadata = {
   title: "Our Approach",
@@ -25,26 +25,7 @@ export default function ApproachPage() {
         lede="Each stage feeds the next, and the last one starts the next cycle. A structured, evidence-based approach to workplace health."
       />
 
-      <section className="sec">
-        <div className="stage-grid">
-          {approachStages.map((stage) => (
-            <article key={stage.id} id={stage.id} className="stage-card">
-              <div className="stage-top">
-                <span className="stage-num">{stage.index}</span>
-                <span className="stage-label">{stage.name}</span>
-                <img src={stage.icon} alt="" />
-              </div>
-              <h2>{stage.detailTitle}</h2>
-              <p>{stage.body}</p>
-              <ul>
-                {stage.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
+      <FoldingStages />
 
       <CtaBand
         eyebrow="Ready to start the cycle?"
