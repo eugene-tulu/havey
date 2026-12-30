@@ -45,6 +45,9 @@ function PageContent({
       </div>
       <div className="notepad-body">
         <div className="notepad-copy">
+          <span className="notepad-symbol" aria-hidden="true">
+            <img src={service.icon} alt="" />
+          </span>
           <h2>{service.heading}</h2>
           <p style={{ color: palette.muted }}>{service.summary}</p>
           <div className="notepad-chips">
