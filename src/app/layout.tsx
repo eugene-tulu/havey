@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
-import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 const manrope = Manrope({
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Havey Rehab Excellence Centre — Healthy Workplaces. Stronger Workforces.",
+      "Havey Rehab Excellence Centre — Healthy people. Better work.",
     template: "%s · Havey Workplace Health",
   },
   description:
@@ -36,21 +37,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Havey Rehab Excellence Centre",
-    title: "Havey — Healthy Workplaces. Stronger Workforces.",
+    title: "Havey — Healthy people. Better work.",
     description:
       "Workplace ergonomics and musculoskeletal health programmes for Kenyan and East African employers.",
     locale: "en_KE",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Havey — Healthy Workplaces. Stronger Workforces.",
+    title: "Havey — Healthy people. Better work.",
     description:
       "Workplace ergonomics and musculoskeletal health programmes for Kenyan and East African employers.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f2e9",
+  themeColor: "#f4f0ea",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -59,12 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${manrope.variable}`}
     >
-      <body className="min-h-dvh bg-paper font-sans text-ink">
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
