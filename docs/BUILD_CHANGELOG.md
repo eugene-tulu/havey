@@ -451,3 +451,33 @@ npm run typecheck  # tsc --noEmit (to be added)
 - Verified live on Vercel + Cloudflare: apex `haveyrehab.com` 308-redirects to `www.haveyrehab.com`; `/`, `/about`, `/services`, `/industries`, `/approach`, `/programmes`, `/consultation`, `/robots.txt` and `/sitemap.xml` all return 200. Live HTML contains the notepad / stacking / folding components.
 - **Fix:** `sitemap.xml` and `robots.txt` were still emitting the `https://havey.example` fallback. Default URL is now `https://www.haveyrehab.com` in `src/content/site.ts` and `src/app/layout.tsx` (still overridable with `NEXT_PUBLIC_SITE_URL`). Update `.env.example` and `docs/ARCHITECTURE.md` likewise.
 - On Vercel, set `NEXT_PUBLIC_SITE_URL=https://www.haveyrehab.com` and redeploy to clear any cached static sitemap.
+
+---
+
+### 2026-12-30 · ICP, Chris Do & Rory Sutherland review fixes (home + conversion)
+
+Applied review items 1, 3, 4, 5, 6, 7.
+
+**Home restructure (`src/app/(landing)/page.tsx`)**
+- New order: Hero → **Evidence** → **Compliance (OSH Act 2007)** → **Cost of inaction** → About intro → Services → Service details → Clients/industries → Approach → Programmes → Project work → Governance → Commitment → Partner.
+- Vision, Mission and the six values are no longer on the home page; `About` (full) still renders them on `/about`. `AboutIntro` is exported for the trimmed home block.
+
+**New home sections**
+- `Evidence` (`src/components/landing/evidence.tsx` + `src/content/evidence.ts`): eyebrow “The case for acting now”, H2 “The cost is already at work.”, three sourced stats (70.8% nurses Kakamega / Olutende 2022 · 77.6% Addis Ababa bank workers / Dagne 2020 · 64% UoN teaching staff LBP / Diallo 2020) linking to the papers, the claim-form pull quote, a single-population note, and a proof line (Dahlia clinical partner · licensed practitioners · sectors served).
+- `ComplianceBand` (`src/components/landing/compliance-band.tsx`): renders the previously unused `complianceItems` (s.11 annual audit · s.9 safety & health committees · s.6(3) risk assessment) with `site.auditNote` (“we complement your DOSHS-approved safety and health adviser”).
+- `CostOfInaction` (`src/components/landing/cost-of-inaction.tsx`): wraps the existing `CostCalculator` and a dark “Start with a baseline” panel with per-employee framing (KSh 400/employee/month at 100 staff) and the consultation CTA.
+
+**Cost calculator**
+- Added an Employees field and per-preset headcount (`content/consultation.ts`); result now shows cost per employee per year, and the note frames the KSh 40,000 programme per employee per month.
+
+**Conversion / CTA**
+- Hero CTA → “Book a Corporate Consultation →” → `/consultation` (was “Explore Our Approach”).
+- Header + mobile CTA → “Book a Corporate Consultation →”.
+- Programme card arrows were dead `<button>`s; they are now `next/link` links → `/consultation?plan=essential|premium|enterprise` (`.card-cta`). The consultation page resolves `plan` in a Suspense-wrapped server child (Next 16 Cache Components requires Suspense around `searchParams`), the form shows “Enquiry about the <plan> programme”, and `/api/lead` records `plan`.
+
+**Proof / OG**
+- `src/app/opengraph-image.png` + `src/app/twitter-image.png` (1200×630, production home hero).
+
+**Verification**
+- `npm run typecheck` ✅ · `npm run lint` ✅ · `npm run build` ✅ (13 routes; `/consultation` is partial-prerender).
+- Home and consultation checked at 1440 and 1024; header CTA fits; `/consultation?plan=premium` shows the plan line; `/programmes` links carry the plan params.
