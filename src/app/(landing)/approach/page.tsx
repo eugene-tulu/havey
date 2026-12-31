@@ -3,16 +3,22 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { CtaBand } from "@/components/landing/cta-band";
 import { FoldingStages } from "@/components/landing/folding-stages";
 import { PageHead } from "@/components/landing/page-head";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Approach",
   description:
     "Six stages from consultation to reporting: how Havey assesses workplace ergonomic risk, screens employees confidentially, implements change and reports progress.",
-};
+  path: "/approach",
+});
 
 export default function ApproachPage() {
   return (
     <PageTransition>
+      <JsonLd
+        data={breadcrumbSchema([{ name: "Our Approach", path: "/approach" }])}
+      />
       <PageHead
         eyebrow="Our Approach"
         title={

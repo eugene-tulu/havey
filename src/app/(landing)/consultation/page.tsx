@@ -4,14 +4,17 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { ConsultationForm } from "@/components/landing/consultation-form";
 import { CostCalculator } from "@/components/landing/cost-calculator";
 import { PageHead } from "@/components/landing/page-head";
+import { JsonLd } from "@/components/seo/json-ld";
 import { nextSteps } from "@/content/consultation";
 import { site } from "@/content/site";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book a Corporate Consultation",
   description:
     "Book a 30-minute corporate consultation with Havey Rehab Excellence Centre. We reply within one working day with a clear view of the risks, the quick wins and the programme that fits your team.",
-};
+  path: "/consultation",
+});
 
 const planNames: Record<string, string> = {
   essential: "Essential",
@@ -37,6 +40,11 @@ export default function ConsultationPage({
 }: ConsultationPageProps) {
   return (
     <PageTransition>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Book a Corporate Consultation", path: "/consultation" },
+        ])}
+      />
       <PageHead
         eyebrow="Consultations"
         title={

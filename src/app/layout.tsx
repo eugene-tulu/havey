@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -60,7 +62,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${manrope.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
+        {children}
+      </body>
     </html>
   );
 }

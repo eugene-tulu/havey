@@ -3,17 +3,28 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { CtaBand } from "@/components/landing/cta-band";
 import { NotepadServices } from "@/components/landing/notepad-services";
 import { PageHead } from "@/components/landing/page-head";
+import { JsonLd } from "@/components/seo/json-ld";
 import { faqs } from "@/content/faq";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  pageMetadata,
+  servicesSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Workplace ergonomics assessment, musculoskeletal health programmes, rehabilitation and return-to-work support, training and workplace health reporting for Kenyan employers.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <PageTransition>
+      <JsonLd data={breadcrumbSchema([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={servicesSchema} />
+      <JsonLd data={faqSchema} />
       <PageHead
         eyebrow="Our Services"
         title={

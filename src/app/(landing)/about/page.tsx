@@ -2,17 +2,21 @@ import type { Metadata } from "next";
 import { PageTransition } from "@/components/motion/page-transition";
 import { About } from "@/components/landing/about";
 import { CtaBand } from "@/components/landing/cta-band";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { clinicalPartnership, governanceTiles } from "@/content/about";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
     "Havey Rehab Excellence Centre is an independent workplace health and ergonomics consultancy in Nairobi, Kenya — preventing work-related musculoskeletal disorders through evidence-informed programmes.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <PageTransition>
+      <JsonLd data={breadcrumbSchema([{ name: "About Us", path: "/about" }])} />
       <About headingLevel="h1" />
 
       <section className="sec">

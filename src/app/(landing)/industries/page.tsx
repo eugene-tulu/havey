@@ -3,16 +3,22 @@ import { PageTransition } from "@/components/motion/page-transition";
 import { CtaBand } from "@/components/landing/cta-band";
 import { PageHead } from "@/components/landing/page-head";
 import { StackingIndustries } from "@/components/landing/stacking-industries";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Industries",
   description:
     "Workplace ergonomics and musculoskeletal health programmes shaped around how your people work — banking, IT and BPO, healthcare, manufacturing, logistics, education, hospitality and construction.",
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (
     <PageTransition>
+      <JsonLd
+        data={breadcrumbSchema([{ name: "Industries", path: "/industries" }])}
+      />
       <PageHead
         eyebrow="Industries We Serve"
         title={

@@ -15,9 +15,30 @@ import { Programmes } from "@/components/landing/programmes";
 import { ProjectWork } from "@/components/landing/project-work";
 import { ServiceDetails } from "@/components/landing/service-details";
 import { Services } from "@/components/landing/services";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Havey - Rehab Excellence Centre" },
+  title: {
+    absolute: "Workplace Ergonomics Kenya | Occupational MSK Health Nairobi",
+  },
+  description:
+    "Workplace ergonomics in Kenya and occupational MSK health in Nairobi — assessments, screening, training and reporting for Kenyan employers.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_KE",
+    url: "/",
+    title: "Workplace Ergonomics Kenya | Occupational MSK Health Nairobi",
+    description:
+      "Workplace ergonomics in Kenya and occupational MSK health in Nairobi — assessments, screening, training and reporting for Kenyan employers.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Workplace Ergonomics Kenya | Occupational MSK Health Nairobi",
+    description:
+      "Workplace ergonomics in Kenya and occupational MSK health in Nairobi — assessments, screening, training and reporting for Kenyan employers.",
+  },
 };
 
 export default function LandingPage() {
