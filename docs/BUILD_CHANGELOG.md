@@ -503,3 +503,21 @@ Applied review items 1, 3, 4, 5, 6, 7.
 - Removed the LinkedIn and YouTube placeholder anchors from `src/components/landing/footer.tsx` (they pointed at `#`).
 - Replaced them with a mail icon linking to `site.emailHref` (`hello@haveyrehab.com`, already published on the consultation page).
 - WhatsApp is **not** wired: `site.whatsappHref` points to the placeholder `+254 700 000 000` — add the icon when the client supplies a real number.
+
+---
+
+### 2026-12-31 · SEO/AEO: JSON-LD, canonical + per-page OG, keyworded home
+
+- **JSON-LD** — new `src/lib/seo.ts` (schema builders + `pageMetadata`) and `src/components/seo/json-ld.tsx`:
+  - Root layout (`src/app/layout.tsx`) emits `Organization` + `ProfessionalService` and `WebSite` on every route.
+  - `/services` emits `BreadcrumbList`, an `ItemList` of the five `Service`s (from `content/services.ts`) and `FAQPage` (from `content/faq.ts`).
+  - Every inner page emits a `BreadcrumbList`.
+- **Canonical + OG** — every page now uses `pageMetadata()` → `alternates.canonical` plus per-page Open Graph/Twitter title, description and `og:url`.
+- **Home metadata** — title “Workplace Ergonomics Kenya | Occupational MSK Health Nairobi”, keyworded description, canonical `/`; hero sub is now “Workplace ergonomics and MSK health for Kenyan employers.” (tagline kept).
+- Verified on the production build: all 7 routes parse valid JSON-LD (Organization, WebSite, BreadcrumbList; Services page ItemList[5] + FAQPage[5]); canonicals resolve to `https://www.haveyrehab.com/...`; hero subtitle fits at 1440.
+
+---
+
+### 2026-12-31 · Hero sub now names Kenyan and East African employers
+
+- `src/components/landing/hero.tsx`: sub now reads “Workplace ergonomics and MSK health for Kenyan and East African employers.” — reflects the company profile market focus (Kenya | East Africa | Africa) while keeping the Kenya search keyword.
