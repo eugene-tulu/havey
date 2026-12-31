@@ -481,3 +481,17 @@ Applied review items 1, 3, 4, 5, 6, 7.
 **Verification**
 - `npm run typecheck` ✅ · `npm run lint` ✅ · `npm run build` ✅ (13 routes; `/consultation` is partial-prerender).
 - Home and consultation checked at 1440 and 1024; header CTA fits; `/consultation?plan=premium` shows the plan line; `/programmes` links carry the plan params.
+
+---
+
+### 2026-12-31 · Remove published prices; ember percent signs in the proof band
+
+- **Client instruction:** “do away with the price tags in the packages and isolated services.” All Havey KSh figures are removed from the UI and metadata:
+  - `Programmes` cards (`src/components/landing/programmes.tsx`): the card heading is now the tier name (Essential / Premium / Enterprise) with a `01 / 03` index and the audience line — no price and no Monthly/Yearly cadence.
+  - `ProjectWork` (`src/components/landing/project-work.tsx`): price column removed; the table is now a plain list of one-off services.
+  - `src/content/programmes.ts`: `price` fields removed from `Programme` and `ProjectWorkRow` (dead data kept in sync).
+  - FAQ “What does the programme cost?” reworded — pricing is confirmed in a written proposal after scoping.
+  - `/programmes` metadata: title now “Programmes”; description no longer quotes prices.
+  - `cost-of-inaction.tsx` dark panel and the `cost-calculator.tsx` note: removed the KSh 40,000 / KSh 400-per-employee Havey anchor. The calculator keeps only the visitor's own lost-day estimate.
+- **Proof band:** the `%` sign in the three statistics is now brand ember (`--o`) via `.stat-percent` (`evidence.tsx`, `landing.css`).
+- Verified: `typecheck`, `lint`, `build`; home proof band and `/programmes` screenshotted.
