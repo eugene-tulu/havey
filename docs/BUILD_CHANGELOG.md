@@ -495,3 +495,11 @@ Applied review items 1, 3, 4, 5, 6, 7.
   - `cost-of-inaction.tsx` dark panel and the `cost-calculator.tsx` note: removed the KSh 40,000 / KSh 400-per-employee Havey anchor. The calculator keeps only the visitor's own lost-day estimate.
 - **Proof band:** the `%` sign in the three statistics is now brand ember (`--o`) via `.stat-percent` (`evidence.tsx`, `landing.css`).
 - Verified: `typecheck`, `lint`, `build`; home proof band and `/programmes` screenshotted.
+
+---
+
+### 2026-12-31 · Footer: drop LinkedIn/YouTube, email icon
+
+- Removed the LinkedIn and YouTube placeholder anchors from `src/components/landing/footer.tsx` (they pointed at `#`).
+- Replaced them with a mail icon linking to `site.emailHref` (`hello@haveyrehab.com`, already published on the consultation page).
+- WhatsApp is **not** wired: `site.whatsappHref` points to the placeholder `+254 700 000 000` — add the icon when the client supplies a real number.
