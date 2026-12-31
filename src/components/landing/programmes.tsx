@@ -26,9 +26,9 @@ export function Programmes({
       </div>
       <div className="cards">
         <div className="card">
-          <span>01 / Essential</span>
-          <h3>KSh 40,000</h3>
-          <b>Monthly · Small organisations</b>
+          <span>01 / 03</span>
+          <h3>Essential</h3>
+          <b>Small organisations</b>
           <p>Structured workplace health foundations.</p>
           <ul>
             <li>Workplace ergonomics assessment (agreed scope)</li>
@@ -51,9 +51,9 @@ export function Programmes({
 
         <div className="card dark">
           <em>Recommended</em>
-          <span>02 / Premium</span>
-          <h3>KSh 80,000</h3>
-          <b>Monthly · Ongoing interventions</b>
+          <span>02 / 03</span>
+          <h3>Premium</h3>
+          <b>Ongoing interventions</b>
           <p>Comprehensive employee health support.</p>
           <ul>
             <li>Monthly MSK education</li>
@@ -76,9 +76,9 @@ export function Programmes({
         </div>
 
         <div className="card">
-          <span>03 / Enterprise</span>
-          <h3>From KSh 800,000</h3>
-          <b>Yearly · Large organisations</b>
+          <span>03 / 03</span>
+          <h3>Enterprise</h3>
+          <b>Large organisations</b>
           <p>Integrated organisational health management.</p>
           <ul>
             <li>Ongoing MSK education and virtual follow-ups</li>

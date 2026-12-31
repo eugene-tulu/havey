@@ -2,7 +2,6 @@ export type Programme = {
   id: string;
   index: string;
   name: string;
-  price: string;
   cadence: string;
   audience: string;
   line: string;
@@ -18,7 +17,6 @@ export const programmes: Programme[] = [
     id: "essential",
     index: "01",
     name: "Essential",
-    price: "KSh 40,000",
     cadence: "Monthly",
     audience: "Small organisations",
     line: "Structured workplace health foundations.",
@@ -39,7 +37,6 @@ export const programmes: Programme[] = [
     id: "premium",
     index: "02",
     name: "Premium",
-    price: "KSh 80,000",
     cadence: "Monthly",
     audience: "Ongoing interventions",
     line: "Comprehensive employee health support.",
@@ -63,7 +60,6 @@ export const programmes: Programme[] = [
     id: "enterprise",
     index: "03",
     name: "Enterprise",
-    price: "From KSh 800,000",
     cadence: "Yearly",
     audience: "Large organisations",
     line: "Integrated organisational health management.",
@@ -91,44 +87,34 @@ export const wellnessDayNote =
 
 export type ProjectWorkRow = {
   label: string;
-  price: string;
 };
 
 export const projectWork: ProjectWorkRow[] = [
   {
     label: "Ergonomic workshop, 1–2 hours, 25 people",
-    price: "KSh 30,000",
   },
   {
     label: "Ergonomic workshop, half day, 50 people",
-    price: "KSh 45,000",
   },
   {
     label: "Ergonomic workshop, full day, 75 people",
-    price: "KSh 80,000",
   },
   {
     label: "Workspace assessment: small / medium / large office",
-    price: "KSh 25,000 / 45,000 / 75,000",
   },
   {
     label: "Individual ergonomic assessment",
-    price: "KSh 3,000",
   },
   {
     label: "Individual MSK screening",
-    price: "KSh 3,500",
   },
   {
     label: "On-site physiotherapy clinic, half day",
-    price: "KSh 30,000",
   },
   {
     label: "Workplace observation and technical report",
-    price: "KSh 20,000",
   },
   {
     label: "Specialised workshop, virtual or in person",
-    price: "KSh 50,000",
   },
 ];

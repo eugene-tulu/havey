@@ -13,8 +13,6 @@ function toNumber(value: string) {
   return parsed;
 }
 
-const ESSENTIAL_MONTHLY = 40000;
-
 export function CostCalculator() {
   const baseId = useId();
   const [days, setDays] = useState(calculatorDefaults.days);
@@ -22,7 +20,6 @@ export function CostCalculator() {
   const [employees, setEmployees] = useState(calculatorDefaults.employees);
   const total = useMemo(() => days * costPerDay, [days, costPerDay]);
   const perEmployeeYear = employees > 0 ? Math.round(total / employees) : 0;
-  const essentialPerEmployee = employees > 0 ? Math.round(ESSENTIAL_MONTHLY / employees) : 0;
 
   return (
     <div className="panel">
@@ -117,14 +114,6 @@ export function CostCalculator() {
 
       <p className="panel-note calc-note">
         Your own estimates. Salary cost only, not a promised saving.
-        {employees > 0 ? (
-          <>
-            {" "}
-            A Havey programme starts at KSh 40,000 a month — about KSh{" "}
-            {numberFormat.format(essentialPerEmployee)} per employee, per month
-            at {numberFormat.format(employees)} staff.
-          </>
-        ) : null}
       </p>
     </div>
   );

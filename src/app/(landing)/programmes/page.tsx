@@ -5,9 +5,9 @@ import { Programmes } from "@/components/landing/programmes";
 import { ProjectWork } from "@/components/landing/project-work";
 
 export const metadata: Metadata = {
-  title: "Programmes & Pricing",
+  title: "Programmes",
   description:
-    "Havey workplace health programmes for Kenyan employers: Essential from KSh 40,000 a month, Premium from KSh 80,000 a month and Enterprise from KSh 800,000 a year, plus one-off project work.",
+    "Havey workplace health programmes for Kenyan employers — Essential, Premium and Enterprise — plus one-off project work.",
 };
 
 export default function ProgrammesPage() {

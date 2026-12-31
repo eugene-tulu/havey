@@ -24,9 +24,9 @@ export function CostOfInaction() {
           <div className="eye">The Havey alternative</div>
           <h3>Start with a baseline.</h3>
           <p>
-            Programmes from KSh 40,000 a month. For a 100-person workforce that
-            is about KSh 400 per employee, per month — for screening, an
-            ergonomics action plan and a report your leadership can read.
+            Every programme starts with a baseline — screening, an ergonomics
+            action plan and a report your leadership can read. We scope the
+            right tier, sites and frequency with you before anything is agreed.
           </p>
           <MagneticLink href="/consultation">
             Book a Corporate Consultation →

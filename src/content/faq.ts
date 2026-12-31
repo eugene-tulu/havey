@@ -27,6 +27,6 @@ export const faqs: Faq[] = [
   {
     question: "What does the programme cost?",
     answer:
-      "Programmes start from KSh 40,000 a month (Essential) and KSh 80,000 a month (Premium); Enterprise starts from KSh 800,000 a year. Final pricing depends on staff numbers, sites, frequency, scope, travel and deliverables. One-off workshops, workspace assessments and individual screening are available too.",
+      "Pricing depends on staff numbers, sites, frequency, scope, travel and deliverables, and is confirmed in a written proposal after a short scoping conversation. One-off workshops, workspace assessments and individual screening are available too.",
   },
 ];

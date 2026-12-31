@@ -1,16 +1,13 @@
-const rows: [string, string][] = [
-  ["Ergonomic workshop, 1–2 hours, 25 people", "KSh 30,000"],
-  ["Ergonomic workshop, half day, 50 people", "KSh 45,000"],
-  ["Ergonomic workshop, full day, 75 people", "KSh 80,000"],
-  [
-    "Workspace assessment: small / medium / large office",
-    "KSh 25,000 / 45,000 / 75,000",
-  ],
-  ["Individual ergonomic assessment", "KSh 3,000"],
-  ["Individual MSK screening", "KSh 3,500"],
-  ["On-site physiotherapy clinic, half day", "KSh 30,000"],
-  ["Workplace observation and technical report", "KSh 20,000"],
-  ["Specialised workshop, virtual or in person", "KSh 50,000"],
+const rows = [
+  "Ergonomic workshop, 1–2 hours, 25 people",
+  "Ergonomic workshop, half day, 50 people",
+  "Ergonomic workshop, full day, 75 people",
+  "Workspace assessment: small / medium / large office",
+  "Individual ergonomic assessment",
+  "Individual MSK screening",
+  "On-site physiotherapy clinic, half day",
+  "Workplace observation and technical report",
+  "Specialised workshop, virtual or in person",
 ];
 
 export function ProjectWork() {
@@ -29,10 +26,9 @@ export function ProjectWork() {
       </div>
       <table>
         <tbody>
-          {rows.map(([label, price]) => (
+          {rows.map((label) => (
             <tr key={label}>
               <td>{label}</td>
-              <td>{price}</td>
             </tr>
           ))}
         </tbody>
