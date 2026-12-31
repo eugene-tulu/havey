@@ -429,6 +429,7 @@ main{overflow-x:clip;overflow-y:visible}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stat{background:#fbfaf5;border:1px solid var(--l);border-radius:14px;padding:18px 18px 14px}
 .stat strong{display:block;font-family:var(--font-fraunces),Georgia,serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:-.02em;color:var(--g);margin-bottom:8px}
+.stat strong .stat-percent{color:var(--o)}
 .stat p{font-size:11px;line-height:16px;color:#55645d}
 .stat a{display:inline-block;margin-top:10px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g);border-bottom:1.5px solid var(--o);padding-bottom:2px}
 .evidence-foot{display:flex;justify-content:space-between;gap:40px;align-items:baseline;margin-top:18px}

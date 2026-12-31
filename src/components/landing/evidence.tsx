@@ -26,7 +26,10 @@ export function Evidence() {
       <div className="stats">
         {evidenceStats.map((stat) => (
           <div className="stat" key={stat.value}>
-            <strong>{stat.value}</strong>
+            <strong>
+              {stat.value.replace("%", "")}
+              <span className="stat-percent">%</span>
+            </strong>
             <p>{stat.label}</p>
             <a href={stat.href} target="_blank" rel="noreferrer">
               {stat.source} ↗
