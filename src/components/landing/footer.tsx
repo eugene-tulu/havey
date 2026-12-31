@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerNav } from "@/content/site";
+import { footerNav, site } from "@/content/site";
 
 export function Footer() {
   return (
@@ -30,11 +30,21 @@ export function Footer() {
       </nav>
 
       <div className="social">
-        <a href="#" aria-label="LinkedIn">
-          in
-        </a>
-        <a href="#" aria-label="YouTube">
-          ▶
+        <a href={site.emailHref} aria-label={`Email ${site.email}`}>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 7 10 6 10-6" />
+          </svg>
         </a>
         <span>Nairobi, Kenya</span>
       </div>
