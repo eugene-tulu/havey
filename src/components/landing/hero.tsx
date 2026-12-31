@@ -23,9 +23,9 @@ export function Hero() {
           <em>Better work.</em>
         </h1>
         <p className="sub">
-          Corporate Ergonomics &amp; Occupational
+          Workplace ergonomics and MSK health
           <br />
-          Musculoskeletal Health Solutions.
+          for Kenyan and East African employers.
         </p>
         <div className="bar">
           Preventing Workplace Pain.
