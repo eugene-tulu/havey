@@ -521,3 +521,37 @@ Applied review items 1, 3, 4, 5, 6, 7.
 ### 2026-12-31 · Hero sub now names Kenyan and East African employers
 
 - `src/components/landing/hero.tsx`: sub now reads “Workplace ergonomics and MSK health for Kenyan and East African employers.” — reflects the company profile market focus (Kenya | East Africa | Africa) while keeping the Kenya search keyword.
+
+---
+
+### 2027-01-02 · New client logo adopted
+
+- Added the client's `/assets/logo/` set to `public/brand/` (downscaled): `havey-monogram.webp` (128), `havey-badge.webp` (160), `havey-logo.webp` (320), `havey-card.webp` (624×416).
+- Header now uses the monogram mark beside the wordmark; footer uses the circular badge. CSS `.logo-mark` replaces the old CSS-built `H` block (`.logo>b` rules).
+- Favicon switched to `src/app/icon.png` and `src/app/apple-icon.png` (generated from the monogram); removed `src/app/icon.svg`.
+- Re-rendered `opengraph-image.png` / `twitter-image.png` from the updated production hero (new logo in header).
+- Verified: `typecheck`, `lint`, `build`; header and footer screenshotted at 1440.
+
+---
+
+### 2027-01-02 · Header wordmark uses the client wordmark asset
+
+- Added Montserrat (`next/font`) for the text wordmark.
+- Cropped the “HAVEY / REHAB EXCELLENCE CENTRE” text from the client's `wordmark.webp` to `public/brand/havey-wordmark-text.webp` (recoloured pine for the light header) and use it beside the monogram — header no longer re-typesets the wordmark. Footer keeps the badge + Montserrat text.
+- Re-rendered `opengraph-image.png` / `twitter-image.png` again with the updated header.
+- Verified with header screenshot at 1440.
+
+---
+
+### 2027-01-02 · Footer wordmark uses the logo asset
+
+- Cropped the cream “HAVEY / REHAB EXCELLENCE CENTRE” from `wordmark.webp` to `public/brand/havey-wordmark-text-light.webp`; footer now pairs the seal badge with the wordmark image instead of typeset text.
+- Removed the now-unused Montserrat `next/font` setup; `.logo-text` CSS is shared by header and footer.
+- Verified footer screenshot at 1440.
+
+---
+
+### 2027-01-02 · Enlarge the footer seal badge
+
+- `footer .logo-mark` 36px → 56px so the seal balances the 38px wordmark lockup; the header monogram is unchanged.
+- Verified footer screenshot at 1440.
