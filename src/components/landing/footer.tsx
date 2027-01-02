@@ -10,11 +10,20 @@ export function Footer() {
         transitionTypes={["nav-back"]}
         aria-label="Havey — home"
       >
-        <b>H</b>
-        <div>
-          <strong>Havey</strong>
-          <small>REHAB EXCELLENCE CENTRE</small>
-        </div>
+        <img
+          className="logo-mark"
+          src="/brand/havey-badge.webp"
+          alt=""
+          width={36}
+          height={36}
+        />
+        <img
+          className="logo-text"
+          src="/brand/havey-wordmark-text-light.webp"
+          alt=""
+          width={136}
+          height={38}
+        />
       </Link>
 
       <nav aria-label="Footer">

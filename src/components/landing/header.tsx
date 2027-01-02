@@ -29,11 +29,20 @@ export function Header() {
         transitionTypes={["nav-back"]}
         aria-label="Havey — home"
       >
-        <b>H</b>
-        <div>
-          <strong>Havey</strong>
-          <small>REHAB EXCELLENCE CENTRE</small>
-        </div>
+        <img
+          className="logo-mark"
+          src="/brand/havey-monogram.webp"
+          alt=""
+          width={36}
+          height={36}
+        />
+        <img
+          className="logo-text"
+          src="/brand/havey-wordmark-text.webp"
+          alt=""
+          width={136}
+          height={38}
+        />
       </Link>
 
       <nav aria-label="Primary">
